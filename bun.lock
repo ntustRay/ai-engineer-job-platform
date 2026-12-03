@@ -33,6 +33,7 @@
         "better-auth": "1.7.18",
         "echarts": "6.1.0",
         "mammoth": "1.10.0",
+        "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00",
         "next": "16.4.5",
         "pdfjs-dist": "5.4.149",
         "pg": "8.23.1",
@@ -284,6 +285,8 @@
     "lop": ["lop@0.4.2", "", { "dependencies": { "duck": "^0.1.12", "option": "~0.2.1", "underscore": "^1.13.1" } }, "sha512-RefILVDQ4DKoRZsJ4Pj22TxE3omDO47yFpkIBoDKzkqPRISs5U1cnAdg/5583YPkWPaLIYHOKRMQSvjFsO26cw=="],
 
     "mammoth": ["mammoth@1.10.0", "", { "dependencies": { "@xmldom/xmldom": "^0.8.6", "argparse": "~1.0.3", "base64-js": "^1.5.1", "bluebird": "~3.4.0", "dingbat-to-unicode": "^1.0.1", "jszip": "^3.7.1", "lop": "^0.4.2", "path-is-absolute": "^1.0.0", "underscore": "^1.13.1", "xmlbuilder": "^10.0.0" }, "bin": { "mammoth": "bin/mammoth" } }, "sha512-9HOmqt8uJ5rz7q8XrECU5gRjNftCq4GNG0YIrA6f9iQPCeLgpvgcmRBHi9NQWJQIpT/MAXeg1oKliAK1xoB3eg=="],
+
+    "micro-cues": ["micro-cues@https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00", {}, "sha512-LGetilSEulhgGNj/GPrgxJycvjxNFoKTvT77M6T9LjsEgUtluSaR2kVtCBMQ8Txvv+g+6kPelJwnEVXMNkmMnQ=="],
 
     "nanoid": ["nanoid@3.3.20", "", { "bin": { "nanoid": "bin/nanoid.cjs" } }, "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ=="],
 

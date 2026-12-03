@@ -123,7 +123,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
     <>
       <label>
         職位
-        <select
+        <select className="mc-field"
           value={role}
           onChange={(e) => {
             setRole(e.target.value);
@@ -140,7 +140,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
       </label>
       <label>
         地點
-        <select
+        <select className="mc-field"
           value={city}
           onChange={(e) => {
             setCity(e.target.value);
@@ -184,7 +184,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
             </h2>
             {rankedSkills.length ? (
               rankedSkills.slice(0, 3).map(([id, n]) => (
-                <button
+                <button className="mc-button"
                   key={id}
                   type="button"
                   aria-pressed={skill === id}
@@ -233,7 +233,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
               </h2>
               <label className="atlas-order">
                 <span>排序</span>
-                <select value={order} onChange={(e) => setOrder(e.target.value)}>
+                <select className="mc-field" value={order} onChange={(e) => setOrder(e.target.value)}>
                   <option value="recommended">推薦優先</option>
                   <option value="date">最近更新</option>
                 </select>
@@ -242,7 +242,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
             <div className="atlas-filter-box">
               <label className="atlas-search">
                 <Icon name="search" />
-                <input
+                <input className="mc-field"
                   type="search"
                   aria-label="搜尋職稱、公司或技能"
                   placeholder="搜尋職稱、公司或技能"
@@ -257,7 +257,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
                 {scopePicker}
                 <label>
                   技能
-                  <select
+                  <select className="mc-field"
                     value={skill}
                     onChange={(e) => {
                       setSkill(e.target.value);
@@ -286,7 +286,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
                   ["applied", "已投遞"],
                 ] as const
               ).map(([key, label]) => (
-                <button
+                <button className="mc-button"
                   key={key}
                   type="button"
                   aria-pressed={list === key}
@@ -339,14 +339,14 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
                         : "調整搜尋字詞或篩選條件，查看其他機會。"}
                 </p>
                 {hasFilters && (
-                  <button type="button" className="atlas-secondary" onClick={resetFilters}>
+                  <button type="button" className="mc-button atlas-secondary" onClick={resetFilters}>
                     顯示全部職缺
                   </button>
                 )}
               </div>
             )}
             {jobs.length > limit && (
-              <button type="button" className="atlas-more" onClick={() => setLimit(limit + 12)}>
+              <button type="button" className="mc-button atlas-more" onClick={() => setLimit(limit + 12)}>
                 顯示更多職缺（還有 {jobs.length - limit} 筆）
               </button>
             )}
@@ -371,7 +371,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
               ) : (
                 <p>選擇你會的技術，比對每份職缺的必備條件。</p>
               )}
-              <Link className="atlas-primary" href="/?view=skills">
+              <Link className="mc-button atlas-primary" href="/?view=skills">
                 {profile.skills.length ? "調整技能" : "選擇我的技能"}
                 <Icon name="arrow" size={16} />
               </Link>
@@ -389,14 +389,14 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
       )}
       {view === "skills" && (
         <div className="atlas-columns">
-          <section className="atlas-panel">
+          <section className="mc-panel atlas-panel">
             <div className="atlas-section-head">
               <h2>技能清單</h2>
               <span className="atlas-count">已選 {profile.skills.length} 項</span>
             </div>
             <label className="atlas-search">
               <Icon name="search" />
-              <input
+              <input className="mc-field"
                 type="search"
                 value={skillQuery}
                 onChange={(e) => setSkillQuery(e.target.value)}
@@ -416,7 +416,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
                     <legend>{category}</legend>
                     <div className="atlas-skill-options">
                       {options.map((s) => (
-                        <button
+                        <button className="mc-button"
                           key={s.id}
                           type="button"
                           disabled={!ready}
@@ -453,7 +453,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
               {gains.length ? (
                 <div className="atlas-gain-list">
                   {gains.slice(0, 6).map((g) => (
-                    <button
+                    <button className="mc-button"
                       type="button"
                       key={g.skillId}
                       aria-expanded={gainSkill === g.skillId}
@@ -473,7 +473,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
                     .filter((j) => selectedGain.jobIds.includes(j.id))
                     .map((j) => (
                       <li key={j.id}>
-                        <button type="button" onClick={() => openJob(j)}>
+                        <button className="mc-button" type="button" onClick={() => openJob(j)}>
                           {j.title}
                           <small>{j.company}</small>
                         </button>
@@ -481,7 +481,7 @@ export function Workspace({ view, market }: { view: Tab; market: MarketData }) {
                     ))}
                 </ul>
               )}
-              <Link className="atlas-primary" href="/">
+              <Link className="mc-button atlas-primary" href="/">
                 查看職缺推薦
                 <Icon name="arrow" size={16} />
               </Link>

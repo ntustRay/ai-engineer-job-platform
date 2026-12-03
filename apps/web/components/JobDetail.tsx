@@ -32,7 +32,7 @@ export function JobDetail({ job, skills, applied, archived, onDismiss, onApply, 
   return (
     <dialog
       ref={ref}
-      className="atlas-dialog"
+      className="mc-dialog atlas-dialog"
       aria-labelledby="atlas-job-heading"
       onCancel={onDismiss}
       onPointerDown={(event) => {
@@ -42,7 +42,7 @@ export function JobDetail({ job, skills, applied, archived, onDismiss, onApply, 
       <div className="atlas-dialog-inside">
         <div className="atlas-dialog-top">
           <span className="atlas-role">{ROLE_LABELS[job.role]}</span>
-          <button className="atlas-icon-btn" type="button" aria-label="關閉職缺內容" onClick={onDismiss}>
+          <button className="mc-icon-button atlas-icon-btn" type="button" aria-label="關閉職缺內容" onClick={onDismiss}>
             <Icon name="close" />
           </button>
         </div>
@@ -65,19 +65,19 @@ export function JobDetail({ job, skills, applied, archived, onDismiss, onApply, 
         {archived && <p className="atlas-note">這是當期觀測到的職缺版本。請到原站確認目前是否仍開放。</p>}
         <div className="atlas-actions">
           {externalUrl && (
-            <a href={externalUrl.href} rel="noopener noreferrer" target="_blank" className="atlas-primary">
+            <a href={externalUrl.href} rel="noopener noreferrer" target="_blank" className="mc-button atlas-primary">
               查看職缺原站
               <Icon name="external" size={15} />
             </a>
           )}
           {!archived && (
             <>
-              <Link className="atlas-secondary" href={`/resume?job=${encodeURIComponent(job.id)}`}>
+              <Link className="mc-button atlas-secondary" href={`/resume?job=${encodeURIComponent(job.id)}`}>
                 製作這份履歷
               </Link>
               <button
                 type="button"
-                className="atlas-secondary"
+                className="mc-button atlas-secondary"
                 disabled={!ready}
                 aria-pressed={applied}
                 onClick={onApply}

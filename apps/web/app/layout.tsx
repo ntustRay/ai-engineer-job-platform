@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SiteHeader } from "../components/SiteHeader";
+import "micro-cues/ui.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

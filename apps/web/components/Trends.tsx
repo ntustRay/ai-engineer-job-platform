@@ -86,7 +86,7 @@ export function Trends({
   }
   return (
     <div className="atlas-trends">
-      <section className="atlas-panel atlas-matrix-panel">
+      <section className="mc-panel atlas-panel atlas-matrix-panel">
         <div className="atlas-section-head">
           <h2>
             <Icon name="layers" />
@@ -97,7 +97,7 @@ export function Trends({
         <div className="atlas-filters">
           <label>
             地點
-            <select
+            <select className="mc-field"
               value={city}
               onChange={(e) => {
                 setCity(e.target.value);
@@ -112,7 +112,7 @@ export function Trends({
           </label>
           <label>
             技能條件
-            <select
+            <select className="mc-field"
               value={kind}
               onChange={(e) => {
                 const k = e.target.value;
@@ -133,7 +133,7 @@ export function Trends({
           <>
             <div className="atlas-table-scroll">
               <table className="atlas-matrix">
-                <caption className="atlas-sr-only">
+                <caption className="mc-sr-only atlas-sr-only">
                   目前職缺中各職位的技能占比，點選儲存格查看各月觀測與職缺。
                 </caption>
                 <thead>
@@ -159,7 +159,7 @@ export function Trends({
                         return (
                           <td key={s}>
                             <button
-                              className={`atlas-cell atlas-heat-${n ? Math.ceil((n / row.total) * 4) : 0}`}
+                              className={`mc-button atlas-cell atlas-heat-${n ? Math.ceil((n / row.total) * 4) : 0}`}
                               type="button"
                               aria-pressed={selection.role === row.role && selection.skill === s}
                               aria-label={`${ROLE_LABELS[row.role]}，${skillLabel(s)}，${n} / ${row.total} 筆，${percent}%`}
@@ -190,7 +190,7 @@ export function Trends({
         )}
       </section>
       <div className="atlas-columns">
-        <section className="atlas-panel">
+        <section className="mc-panel atlas-panel">
           <div className="atlas-section-head">
             <h2>
               <Icon name="chart" />
@@ -200,7 +200,7 @@ export function Trends({
           <div className="atlas-filters">
             <label>
               觀測職位
-              <select
+              <select className="mc-field"
                 value={selection.role}
                 onChange={(e) => {
                   const role = Object.keys(ROLE_LABELS).find((r): r is RoleId => r === e.target.value);
@@ -217,7 +217,7 @@ export function Trends({
             </label>
             <label>
               觀測技能
-              <select value={selection.skill} onChange={(e) => select(selection.role, e.target.value)}>
+              <select className="mc-field" value={selection.skill} onChange={(e) => select(selection.role, e.target.value)}>
                 {SKILLS.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.label}
@@ -230,7 +230,7 @@ export function Trends({
             {failed ? (
               <p className="atlas-note">
                 暫時無法載入觀測資料。{" "}
-                <button type="button" className="atlas-text-btn" onClick={() => setRetry((n) => n + 1)}>
+                <button type="button" className="mc-button atlas-text-btn" onClick={() => setRetry((n) => n + 1)}>
                   重試
                 </button>
               </p>
@@ -264,7 +264,7 @@ export function Trends({
                         {result.points.map((p) => (
                           <tr key={p.period}>
                             <td>
-                              <button
+                              <button className="mc-button"
                                 type="button"
                                 aria-pressed={period === p.period}
                                 onClick={() => setPeriod(p.period)}
@@ -294,7 +294,7 @@ export function Trends({
                       <ul>
                         {result.evidence.map((j) => (
                           <li key={j.id}>
-                            <button type="button" onClick={() => onOpen(j, true)}>
+                            <button className="mc-button" type="button" onClick={() => onOpen(j, true)}>
                               <span>
                                 {j.title}
                                 <small>{j.company}</small>
@@ -327,7 +327,7 @@ export function Trends({
             </div>
             <h2>官方歷年調查</h2>
             <p>查看政府統計如何描述各類 AI 職位的招募難易變化。</p>
-            <Link className="atlas-primary" href="/research">
+            <Link className="mc-button atlas-primary" href="/research">
               瀏覽調查
               <Icon name="arrow" size={16} />
             </Link>

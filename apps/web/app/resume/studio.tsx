@@ -157,47 +157,47 @@ export default function ResumeStudio({ accountStatus, initialJob, missingJob }: 
         <h2>履歷素材</h2>
         <label htmlFor="rs-job">目標職缺</label>
         {missingJob && <p className="rs-note">這份職缺目前無法取得，仍可貼上職缺描述。</p>}
-        <textarea id="rs-job" rows={4} value={job} onChange={(e) => setJob(e.target.value)} placeholder="貼上職稱、工作內容與應徵條件" />
+        <textarea className="mc-field" id="rs-job" rows={4} value={job} onChange={(e) => setJob(e.target.value)} placeholder="貼上職稱、工作內容與應徵條件" />
         <div className="rs-label-row"><label htmlFor="rs-evidence">經歷與技能</label>
           <label className="rs-file" aria-disabled={pending}>匯入檔案<input aria-label="匯入履歷檔案" type="file" disabled={pending} accept=".txt,.md,.pdf,.docx" onChange={chooseFile}/></label>
         </div>
-        <textarea id="rs-evidence" rows={6} value={resume} onChange={(e) => setResume(e.target.value)} placeholder="貼上履歷，或匯入 PDF、DOCX、TXT。用空白行分隔不同經歷。" />
+        <textarea className="mc-field" id="rs-evidence" rows={6} value={resume} onChange={(e) => setResume(e.target.value)} placeholder="貼上履歷，或匯入 PDF、DOCX、TXT。用空白行分隔不同經歷。" />
         <p className="rs-note">{busy === 'file' ? '正在讀取檔案…' : '檔案在瀏覽器內讀取。姓名、電話、Email 可留到右側版面再填。'}</p>
         <label htmlFor="rs-projects">GitHub 作品與個人貢獻</label>
         {authenticated && <div className="rs-repos">
-          <select aria-label="選擇自己的公開專案" value={repoName} onChange={(e) => setRepoName(e.target.value)}>
+          <select className="mc-field" aria-label="選擇自己的公開專案" value={repoName} onChange={(e) => setRepoName(e.target.value)}>
             <option value="">選擇公開 repo</option>
             {savedRepos.length > 0 && <optgroup label="帳號已選作品">{savedRepos.map((name) => <option key={name} value={name}>{name}</option>)}</optgroup>}
             <optgroup label="公開專案">{[...new Set(repos.map((r) => r.fullName))].filter((name) => !savedRepos.includes(name)).map((name) => <option key={name} value={name}>{name}</option>)}</optgroup>
           </select>
-          <button disabled={pending || !repoName} onClick={addRepo}>加入作品</button>
+          <button className="mc-button" disabled={pending || !repoName} onClick={addRepo}>加入作品</button>
         </div>}
-        {authenticated && nextPage !== null && <button disabled={pending} onClick={moreRepos}>載入更多專案</button>}
+        {authenticated && nextPage !== null && <button className="mc-button" disabled={pending} onClick={moreRepos}>載入更多專案</button>}
         {repoMessage && <p role="status" className="rs-note">{repoMessage}</p>}
-        <textarea id="rs-projects" rows={4} value={projects} onChange={(e) => setProjects(e.target.value)} placeholder="貼上作品連結與 README 重點，再補上你實際負責的部分" />
+        <textarea className="mc-field" id="rs-projects" rows={4} value={projects} onChange={(e) => setProjects(e.target.value)} placeholder="貼上作品連結與 README 重點，再補上你實際負責的部分" />
         <ConfirmSkills resume={resume} projects={projects} />
-        <button className="rs-secondary" disabled={pending || !materials.length} onClick={manualDraft}>用素材建立草稿</button>
+        <button className="mc-button rs-secondary" disabled={pending || !materials.length} onClick={manualDraft}>用素材建立草稿</button>
         <div className="rs-ai">
           <h2>針對職缺改寫</h2>
           {authenticated ? <>
             <p className="rs-note">按下生成後，列出的內容會傳至 OpenRouter。模型費用依你的帳戶與選擇的模型計算。</p>
             <Outgoing job={outgoingJob} materials={materials}/>
             <label htmlFor="rs-model">OpenRouter 模型</label>
-            <input id="rs-model" value={model} placeholder="openrouter/free" onChange={(e) => setModel(e.target.value)} />
+            <input className="mc-field" id="rs-model" value={model} placeholder="openrouter/free" onChange={(e) => setModel(e.target.value)} />
             <label htmlFor="rs-key">本次使用的 API key</label>
-            <input id="rs-key" ref={keyInput} type="password" autoComplete="off" spellCheck={false} placeholder="sk-or-…" />
+            <input className="mc-field" id="rs-key" ref={keyInput} type="password" autoComplete="off" spellCheck={false} placeholder="sk-or-…" />
             {tooLarge && <p className="rs-warning">請縮短為 {MATERIAL_LIMIT.toLocaleString()} 字／120 段內的素材與 {JOB_LIMIT.toLocaleString()} 字內的職缺描述。</p>}
-            <button className="rs-primary" onClick={generate} disabled={!outgoingJob || !materials.length || !model.trim() || pending || tooLarge}>{busy === 'model' ? '正在生成…' : '傳送素材並生成履歷'}</button>
-          </> : <p>{accountStatus === 'unavailable' ? '目前無法使用 GitHub 登入，可先手動編輯與匯出。' : <><a href="/account" target="_blank" rel="noreferrer">在新分頁登入 GitHub</a> 後回到此頁，按 <button onClick={() => router.refresh()}>更新登入狀態</button> 即可用自己的 OpenRouter 額度改寫。</>}</p>}
+            <button className="mc-button rs-primary" onClick={generate} disabled={!outgoingJob || !materials.length || !model.trim() || pending || tooLarge}>{busy === 'model' ? '正在生成…' : '傳送素材並生成履歷'}</button>
+          </> : <p>{accountStatus === 'unavailable' ? '目前無法使用 GitHub 登入，可先手動編輯與匯出。' : <><a href="/account" target="_blank" rel="noreferrer">在新分頁登入 GitHub</a> 後回到此頁，按 <button className="mc-button" onClick={() => router.refresh()}>更新登入狀態</button> 即可用自己的 OpenRouter 額度改寫。</>}</p>}
         </div>
-        {message && <p className="rs-status" role="status">{message}</p>}
+        {message && <p className="mc-status rs-status" role="status">{message}</p>}
       </section>
       <section className="rs-panel rs-preview" aria-label="履歷版面">
-        <div className="rs-preview-head"><h2>履歷版面</h2><button className="rs-primary" onClick={() => window.print()} disabled={!draft.trim()}>列印 / 存為 PDF</button></div>
-        <label htmlFor="rs-name">姓名</label><input id="rs-name" value={name} autoComplete="name" onChange={(e) => setName(e.target.value)} placeholder="顯示在履歷上的姓名" />
-        <label htmlFor="rs-contact">聯絡方式</label><input id="rs-contact" value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Email、電話或個人網站" />
+        <div className="rs-preview-head"><h2>履歷版面</h2><button className="mc-button rs-primary" onClick={() => window.print()} disabled={!draft.trim()}>列印 / 存為 PDF</button></div>
+        <label htmlFor="rs-name">姓名</label><input className="mc-field" id="rs-name" value={name} autoComplete="name" onChange={(e) => setName(e.target.value)} placeholder="顯示在履歷上的姓名" />
+        <label htmlFor="rs-contact">聯絡方式</label><input className="mc-field" id="rs-contact" value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Email、電話或個人網站" />
         <label htmlFor="rs-draft">可編輯草稿</label>
-        <textarea id="rs-draft" ref={output} rows={12} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={'## 專業摘要\n\n## 工作經歷\n\n## 作品與技能'} />
+        <textarea className="mc-field" id="rs-draft" ref={output} rows={12} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={'## 專業摘要\n\n## 工作經歷\n\n## 作品與技能'} />
         <p className="rs-note">以「## 」開頭可建立段落標題。姓名與聯絡欄位只用於本機排版；關閉頁面前請匯出。</p>
         {references && <details className="rs-outgoing"><summary>核對 AI 初稿引用</summary>
           {references.sections.flatMap((section) => section.bullets.map((b, i) => <div key={section.heading + ':' + i}>

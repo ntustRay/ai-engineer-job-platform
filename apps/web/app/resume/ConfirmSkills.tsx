@@ -39,7 +39,7 @@ export default function ConfirmSkills({ resume, projects }: { resume: string; pr
           const included = profile.skills.includes(id);
           return <div key={id}>
             <p><b>{label}</b> · {source}<br />{excerpt}</p>
-            <button type="button" disabled={!ready || !isCurrent || included} aria-label={included ? label + " 已在我的技能" : "加入 " + label}
+            <button className="mc-button" type="button" disabled={!ready || !isCurrent || included} aria-label={included ? label + " 已在我的技能" : "加入 " + label}
               onClick={() => updateProfile({ skills: [...new Set([...profile.skills, id])] })}>
               {included ? "已在我的技能" : "加入我的技能"}
             </button>

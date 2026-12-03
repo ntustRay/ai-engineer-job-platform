@@ -29,7 +29,7 @@ export function JobCard({ job, skills, favorite, applied, firstSeen, onOpen, onF
         )}
         <button
           type="button"
-          className="atlas-icon-btn atlas-bookmark"
+          className="mc-icon-button atlas-icon-btn atlas-bookmark"
           aria-pressed={favorite}
           aria-label={`${favorite ? "取消收藏" : "收藏"} ${job.title}`}
           disabled={!ready}
@@ -39,7 +39,7 @@ export function JobCard({ job, skills, favorite, applied, firstSeen, onOpen, onF
         </button>
       </div>
       <h3>
-        <button type="button" onClick={() => onOpen(job)}>{job.title}</button>
+        <button className="mc-button" type="button" onClick={() => onOpen(job)}>{job.title}</button>
       </h3>
       <p className="atlas-company">{job.company}</p>
       <div className="atlas-job-meta">

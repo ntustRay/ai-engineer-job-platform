@@ -1,0 +1,15 @@
+{
+  "publishWorkflow": true,
+  "annotations": [
+    {
+      "from": "apps/collector",
+      "to": "packages/domain",
+      "kind": "classify",
+      "label": "匯入職缺時由共用 domain 判讀職稱與內容",
+      "evidence": {
+        "path": "apps/collector/src/taiwanjobs.ts",
+        "fragment": "...analyzeJob(row.OCCU_DESC, row.JOB_DETAIL)"
+      }
+    }
+  ]
+}

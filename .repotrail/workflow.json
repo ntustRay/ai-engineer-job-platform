@@ -1,0 +1,94 @@
+{
+  "schema": "repotrail/workflow-v1",
+  "snapshotId": "de6f6a43367cf4b16612b42d0e2e28f6c3c1c248ba8997f6bd934b1304fcf791",
+  "partial": false,
+  "totals": {
+    "modules": 4,
+    "connections": 5,
+    "annotations": 1
+  },
+  "modules": [
+    {
+      "id": ".github",
+      "label": ".github"
+    },
+    {
+      "id": "apps/collector",
+      "label": "@job/collector"
+    },
+    {
+      "id": "apps/web",
+      "label": "@job/web"
+    },
+    {
+      "id": "packages/domain",
+      "label": "@job/domain"
+    }
+  ],
+  "connections": [
+    {
+      "from": "apps/web",
+      "to": "packages/domain",
+      "kind": "imports",
+      "count": 39,
+      "evidence": {
+        "path": "apps/web/app/account/page.tsx",
+        "line": 6
+      }
+    },
+    {
+      "from": "apps/web",
+      "to": "packages/domain",
+      "kind": "calls",
+      "count": 14,
+      "evidence": {
+        "path": "apps/web/app/account/page.tsx",
+        "line": 73
+      }
+    },
+    {
+      "from": "apps/collector",
+      "to": "apps/web",
+      "kind": "calls",
+      "count": 6,
+      "evidence": {
+        "path": "apps/collector/src/cli.ts",
+        "line": 20
+      }
+    },
+    {
+      "from": "apps/collector",
+      "to": "packages/domain",
+      "kind": "imports",
+      "count": 5,
+      "evidence": {
+        "path": "apps/collector/src/store.ts",
+        "line": 3
+      }
+    },
+    {
+      "from": "apps/collector",
+      "to": "packages/domain",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "apps/collector/src/taiwanjobs.ts",
+        "line": 100
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "from": "apps/collector",
+      "to": "packages/domain",
+      "label": "匯入職缺時由共用 domain 判讀職稱與內容",
+      "kind": "classify",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "apps/collector/src/taiwanjobs.ts",
+        "line": 100
+      }
+    }
+  ]
+}

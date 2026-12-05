@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "web-app",
+  "entrypoints": [
+    {
+      "path": "apps/collector/src/cli.ts",
+      "purpose": "啟動 TaiwanJobs 蒐集、觀測資料寫入與 migration"
+    },
+    {
+      "path": "packages/domain/src/analyze.ts",
+      "purpose": "判讀職缺技能訊號與分類"
+    },
+    {
+      "path": "apps/web/lib/market.ts",
+      "purpose": "提供首頁及歷史趨勢的資料查詢"
+    },
+    {
+      "path": "apps/web/app/resume/studio.tsx",
+      "purpose": "履歷匯入、確認與輸出的操作入口"
+    },
+    {
+      "path": "agents/architecture/README.md",
+      "purpose": "專案架構、主要流程與修改入口"
+    }
+  ],
+  "commands": {
+    "typecheck": "bun run typecheck",
+    "test": "bun run test",
+    "build": "bun run build"
+  }
+}

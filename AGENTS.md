@@ -11,3 +11,7 @@
 
 - 使用 Node.js 24 與 Bun 1.4.4。從根目錄執行 `bun install --frozen-lockfile`、`bun run dev`。
 - 跑 `bun run typecheck`、`bun run test` 和 `bun run build`。修改網站操作時，依 CI 一併跑 `apps/web/qa/smoke.mjs`。[驗證工作流程](.github/workflows/verify.yml)
+
+## 架構與交接
+
+先讀[專案架構](agents/architecture/README.md)找出要改的資料流。看板從 [project.json](project.json) 讀取入口與驗證指令。程式流程變更後，以已啟用 RepoTrail 的 CodeGraph 執行 `codegraph sync`，核對 `.repotrail/workflow.json` 再一併提交。
